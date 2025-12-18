@@ -17,13 +17,13 @@ class CustomBottomNavBar extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       height: 70,
-      decoration: const BoxDecoration(
-        color: AppColors.primary,
+      decoration: BoxDecoration(
+        color: AppColors.surface,
         boxShadow: [
           BoxShadow(
-            color: Colors.black26,
-            blurRadius: 8,
-            offset: Offset(0, -2),
+            color: AppColors.selected.withOpacity(0.1),
+            blurRadius: 15,
+            offset: const Offset(0, -4),
           ),
         ],
       ),
@@ -38,7 +38,7 @@ class CustomBottomNavBar extends StatelessWidget {
               width: MediaQuery.of(context).size.width / 5,
               height: 2,
               decoration: const BoxDecoration(
-                color: AppColors.selected,
+                color: AppColors.secondary,
                 borderRadius: BorderRadius.only(
                   bottomLeft: Radius.circular(2),
                   bottomRight: Radius.circular(2),
@@ -106,7 +106,9 @@ class _NavItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final color = isSelected ? AppColors.selected : AppColors.gray;
-    final iconToUse = (isSelected && selectedIcon != null) ? selectedIcon : icon;
+    final iconToUse = (isSelected && selectedIcon != null)
+        ? selectedIcon
+        : icon;
 
     return Expanded(
       child: InkWell(
@@ -145,7 +147,12 @@ class _NavItem extends StatelessWidget {
                 fontWeight: isSelected ? FontWeight.w500 : FontWeight.normal,
                 fontFamily: AppStrings.fontPoppins,
               ),
-              child: Text(label, textAlign: TextAlign.center, maxLines: 1, overflow: TextOverflow.ellipsis),
+              child: Text(
+                label,
+                textAlign: TextAlign.center,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+              ),
             ),
           ],
         ),
